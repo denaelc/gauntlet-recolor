@@ -202,7 +202,7 @@ public class RecolorCG extends Plugin
 	@Subscribe
 	public void onGameStateChanged(GameStateChanged event)
 	{
-		if(event.getGameState() == GameState.LOGGED_IN)
+		if(event.getGameState() == GameState.LOGGED_IN && client.getLocalPlayer() != null)
 		{
 			regionId = WorldPoint.fromLocalInstance(client, client.getLocalPlayer().getLocalLocation()).getRegionID();
 			updateHdLights(regionId == REGION_ID_GAUNTLET_CORRUPTED);
@@ -233,6 +233,11 @@ public class RecolorCG extends Plugin
 	@Subscribe
 	public void onPreMapLoad(PreMapLoad event)
 	{
+		if(client.getLocalPlayer() == null)
+		{
+			return;
+		}
+
 		regionId = WorldPoint.fromLocalInstance(client, client.getLocalPlayer().getLocalLocation()).getRegionID();
 		if(regionId == REGION_ID_GAUNTLET_CORRUPTED || regionId == REGION_ID_GAUNTLET_LOBBY) {
 			Scene scene = event.getScene();
